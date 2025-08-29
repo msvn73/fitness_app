@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fitness App Icon Generator</title>
+</head>
+<body>
+    <canvas id="iconCanvas" width="512" height="512" style="border: 1px solid #ccc;"></canvas>
+    <br><br>
+    <button onclick="downloadIcon()">Download Icon</button>
+    
+    <script>
+        const canvas = document.getElementById('iconCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        function drawIcon() {
+            // Gradient background
+            const gradient = ctx.createLinearGradient(0, 0, 512, 512);
+            gradient.addColorStop(0, '#667EEA');
+            gradient.addColorStop(1, '#764BA2');
+            
+            // Draw background circle
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(256, 256, 240, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Draw border
+            ctx.strokeStyle = '#4F46E5';
+            ctx.lineWidth = 8;
+            ctx.stroke();
+            
+            // Draw dumbbell - more refined design
+            ctx.fillStyle = 'white';
+            
+            // Left weight (rounded rectangle)
+            ctx.beginPath();
+            ctx.roundRect(140, 180, 35, 152, 8);
+            ctx.fill();
+            
+            // Right weight (rounded rectangle)  
+            ctx.beginPath();
+            ctx.roundRect(337, 180, 35, 152, 8);
+            ctx.fill();
+            
+            // Center bar (rounded)
+            ctx.beginPath();
+            ctx.roundRect(175, 248, 162, 16, 8);
+            ctx.fill();
+            
+            // Left handle (rounded)
+            ctx.fillStyle = 'rgba(255,255,255,0.9)';
+            ctx.beginPath();
+            ctx.roundRect(160, 240, 55, 32, 16);
+            ctx.fill();
+            
+            // Right handle (rounded)
+            ctx.beginPath();
+            ctx.roundRect(297, 240, 55, 32, 16);
+            ctx.fill();
+            
+            // Add inner details
+            ctx.fillStyle = '#6366F1';
+            ctx.beginPath();
+            ctx.roundRect(148, 190, 19, 132, 4);
+            ctx.fill();
+            
+            ctx.beginPath();
+            ctx.roundRect(345, 190, 19, 132, 4);
+            ctx.fill();
+            
+            // Add "FIT" text
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 24px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('FIT', 256, 400);
+        }
+        
+        function downloadIcon() {
+            const link = document.createElement('a');
+            link.download = 'app_icon.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+        
+        // Draw the icon
+        drawIcon();
+    </script>
+</body>
+</html>
